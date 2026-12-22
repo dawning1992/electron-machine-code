@@ -1,0 +1,46 @@
+{
+  "name": "electron-machine-code",
+  "version": "6.0.0",
+  "main": "index.js",
+  "gypfile": false,
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "storage.js",
+    "native.js",
+    "prebuilds/*/machine_code.node",
+    "strategy/index.js",
+    "strategy/index.d.ts",
+    "strategy/format.js",
+    "strategy/sha256.js",
+    "strategy/index.mjs",
+    "strategy/browser.js",
+    "strategy/noble-LICENSE.txt",
+    "seed-shares.js",
+    "errors.js"
+  ],
+  "scripts": {
+    "build": "node-gyp rebuild && node scripts/stage.js",
+    "build:all": "bash scripts/cross.sh",
+    "test": "node --test test.js",
+    "prepack": "npm run build:strategy && node scripts/check.js",
+    "build:strategy": "node scripts/build-strategy.js"
+  },
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./strategy": {
+      "types": "./strategy/index.d.ts",
+      "import": "./strategy/index.mjs",
+      "require": "./strategy/index.js",
+      "default": "./strategy/index.js"
+    }
+  },
+  "devDependencies": {
+    "@noble/hashes": "2.4.0",
+    "esbuild": "0.28.2"
+  }
+}
